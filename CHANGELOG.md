@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
+`<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release folder names.
+
+## [Unreleased]
+
+## [1.00] - 2026-11-30
+First release.
+
+### Added
+- Folders of fonts (.ttf, .otf, .ttc) and the installed fonts, each written in your own words at your size, in its own weight and style; search.
+- A closer look at the picked font: alphabet, numbers, five sizes and its details.
+- Install for me (no administrator) and Remove for fonts you installed; installed fonts are marked.
+- A cache of what was read from each font, so only new or changed fonts are read again; a "Reading fonts" box while it reads.
+- Add folder and Remove folder; light and dark looks, Help and an About box.

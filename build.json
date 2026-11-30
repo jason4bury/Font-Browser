@@ -1,0 +1,21 @@
+{
+  "AppName": "Font Browser",
+  "EntryScript": "src\\Font-Browser.ps1",
+  "Icon": "assets\\Font-Browser.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for previewing, installing and removing fonts",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Font-Browser.ps1": "src\\Font-Browser.ps1",
+      "New-FontBrowserShortcut.ps1": "src\\New-FontBrowserShortcut.ps1",
+      "Font Browser.cmd": "release\\Font Browser.cmd",
+      "assets\\Font-Browser.ico": "assets\\Font-Browser.ico",
+      "assets\\Font-Browser.png": "assets\\Font-Browser.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-FontBrowserShortcut.ps1"
+  }
+}
