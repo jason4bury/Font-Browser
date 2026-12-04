@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Font Browser v<version>".
 $script:AppName     = 'Font Browser'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for previewing, installing and removing fonts'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Font-Browser'
@@ -552,7 +552,7 @@ Font Browser shows folders of fonts (.ttf, .otf and .ttc), each one written in i
 Add folder... adds a folder of fonts (folders inside it are read too). The first time a folder is read can take a little while (a box shows how far it's got); after that only new or changed fonts are read, so it opens straight away. Remove folder takes the selected one off the list; nothing on the disk is touched. Installed fonts lists the fonts already on this PC.
 
 2. LOOK AT THEM
-Each font is shown in your own words: type them in the sample box at the top, and move the size slider. Search finds a font by its name or file. Pick a font to see it larger on the right: the whole alphabet, the numbers and your sample at several sizes, with its details (styles, version, maker and the file).
+Each font is shown in your own words: type them in the sample box at the top, and move the size slider. Search finds a font by its name or file. Pick a font to see it larger on the right: the whole alphabet, the numbers and your sample at several sizes, with its details (styles, version, maker and the file); Show the file shows it in File Explorer.
 "Installed" means a font of that name is already on this PC: "for you" if it's installed for your Windows user, "for everyone" if it's in Windows' own Fonts folder.
 
 3. INSTALL
