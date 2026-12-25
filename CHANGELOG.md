@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.04] - 2026-12-25
+
+### Added
+- **Clear** button beside the find box above the font list (Esc does the same).
+
 ## [1.03] - 2026-12-13
 
 ### Changed

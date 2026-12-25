@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Font Browser v<version>".
 $script:AppName     = 'Font Browser'
-$script:AppVersion  = '1.03'
+$script:AppVersion  = '1.04'
 $script:Description = 'PowerShell/WPF tool for previewing, installing and removing fonts'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Font-Browser'
@@ -705,7 +705,7 @@ Font Browser shows folders of fonts (.ttf, .otf and .ttc), each one written in i
 Add folder... adds a folder of fonts (folders inside it are read too). The first time a folder is read can take a little while (a box shows how far it's got); after that only new or changed fonts are read, so it opens straight away. Remove folder takes the selected one off the list; nothing on the disk is touched. Installed fonts lists the fonts already on this PC.
 
 2. LOOK AT THEM
-Each font is shown in your own words: type them in the sample box at the top, and move the size slider. Search finds a font by its name or file. Pick a font to see it larger on the right: the whole alphabet, the numbers and your sample at several sizes, with its details (styles, version, maker and the file); Show the file shows it in File Explorer.
+Each font is shown in your own words: type them in the sample box at the top, and move the size slider. Search finds a font by its name or file; Clear (or Esc) empties it. Pick a font to see it larger on the right: the whole alphabet, the numbers and your sample at several sizes, with its details (styles, version, maker and the file); Show the file shows it in File Explorer.
 "Installed" means a font of that name is already on this PC: "for you" if it's installed for your Windows user, "for everyone" if it's in Windows' own Fonts folder.
 
 3. INSTALL
@@ -1031,13 +1031,16 @@ STYLES
             <Button x:Name="BtnInstall" Content="Install for me" Style="{StaticResource Accent}" IsEnabled="False"/>
             <Button x:Name="BtnRemove" Content="Remove" Style="{StaticResource Small}" Margin="0" IsEnabled="False"/>
           </StackPanel>
-          <Grid Width="240" HorizontalAlignment="Left">
-            <TextBox x:Name="TxtFind" Height="32" ToolTip="Find a font by its name or file"/>
-            <StackPanel x:Name="TxtFindHint" Orientation="Horizontal" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
-              <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{Soft}" VerticalAlignment="Center" Margin="0,1,8,0"/>
-              <TextBlock Text="Find a font" Foreground="{Soft}" VerticalAlignment="Center"/>
-            </StackPanel>
-          </Grid>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <Grid Width="240">
+              <TextBox x:Name="TxtFind" Height="32" ToolTip="Find a font by its name or file"/>
+              <StackPanel x:Name="TxtFindHint" Orientation="Horizontal" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{Soft}" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                <TextBlock Text="Find a font" Foreground="{Soft}" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Grid>
+            <Button x:Name="BtnClearFind" Content="Clear" Style="{StaticResource Small}" Height="32" Margin="8,0,0,0" IsEnabled="False" ToolTip="Empty the find box (back to every font)"/>
+          </StackPanel>
         </DockPanel>
         <TextBlock x:Name="TxtCount" DockPanel.Dock="Top" Foreground="{Soft}" Margin="2,0,0,8"/>
         <Border Style="{StaticResource Card}" Padding="6">
@@ -1364,7 +1367,7 @@ try {
     if ($icon) { $window.Icon = $icon }
     $ui = @{}
     foreach ($n in 'ImgLogo', 'SldSize', 'TxtSize', 'TxtSample', 'TxtSampleHint', 'BtnClearSample', 'BtnLook', 'BtnHelp', 'BtnAbout', 'TxtStatus', 'Progress', 'BtnAddFolder', 'BtnRemoveFolder',
-                   'LstSources', 'BtnInstall', 'BtnRemove', 'TxtFind', 'TxtFindHint', 'TxtCount', 'TxtEmpty', 'LstFonts', 'TxtPick', 'PanelFont', 'FnName', 'FnInstalled',
+                   'LstSources', 'BtnInstall', 'BtnRemove', 'TxtFind', 'TxtFindHint', 'BtnClearFind', 'TxtCount', 'TxtEmpty', 'LstFonts', 'TxtPick', 'PanelFont', 'FnName', 'FnInstalled',
                    'FnAlpha', 'FnSizes', 'FnInfo', 'BtnShowFile', 'Busy', 'BusyText', 'BusyNote', 'BusyBar') { $ui[$n] = $window.FindName($n) }
     $script:UI = $ui
     $ui.ImgLogo.Source = Get-AssetImage 'Font-Browser.png'
@@ -1394,7 +1397,9 @@ try {
     $findTimer = New-Object Windows.Threading.DispatcherTimer
     $findTimer.Interval = [TimeSpan]::FromMilliseconds(200)
     $findTimer.Add_Tick({ $findTimer.Stop(); Show-Fonts })
-    $ui.TxtFind.Add_TextChanged({ $ui.TxtFindHint.Visibility = if ($ui.TxtFind.Text) { 'Collapsed' } else { 'Visible' }; $findTimer.Stop(); $findTimer.Start() })
+    $ui.TxtFind.Add_TextChanged({ $ui.TxtFindHint.Visibility = if ($ui.TxtFind.Text) { 'Collapsed' } else { 'Visible' }; $ui.BtnClearFind.IsEnabled = [bool]$ui.TxtFind.Text; $findTimer.Stop(); $findTimer.Start() })
+    $ui.BtnClearFind.Add_Click({ $ui.TxtFind.Text = ''; $ui.TxtFind.Focus() | Out-Null })
+    $ui.TxtFind.Add_PreviewKeyDown({ param($s, $e) if ($e.Key -eq 'Escape' -and $ui.TxtFind.Text) { $e.Handled = $true; $ui.TxtFind.Text = '' } })
 
     $ui.LstSources.Add_SelectionChanged({ Invoke-Safely { Start-Reading $ui.LstSources.SelectedItem; Update-Buttons } })
     $ui.LstFonts.Add_SelectionChanged({ Show-Font $ui.LstFonts.SelectedItem; Update-Buttons })

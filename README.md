@@ -6,7 +6,7 @@
 
 Preview folders of fonts in your own words, and install or remove them.
 
-![Version](https://img.shields.io/badge/version-v1.03-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Font-Browser)
+![Version](https://img.shields.io/badge/version-v1.04-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Font-Browser)
 
 ## ✨ Features
 
@@ -18,7 +18,7 @@ Font Browser is a PowerShell/WPF tool for looking through folders of fonts befor
 - **Install for me**: installs the picked fonts for your Windows user, no administrator needed. They're ready in your apps straight away.
 - **Remove**: takes out fonts you installed (their files go to the Recycle Bin). Fonts installed for everyone are left to Windows Settings.
 - **Quick to open**: what it reads from each font is kept, so after the first time only new or changed fonts are read.
-- Search by name, style or file; marks which fonts are already installed, for you or for everyone.
+- Search by name, style or file (with a Clear button); marks which fonts are already installed, for you or for everyone.
 - Light and dark looks, Help and an About box.
 
 ## 🖼️ Screenshots
@@ -31,7 +31,7 @@ Font Browser is a PowerShell/WPF tool for looking through folders of fonts befor
 
 ## 📦 Installation
 
-1. Download `Font-Browser-v1.03.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Font-Browser-v1.04.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Font Browser.cmd** in the unzipped folder. It makes a **Font Browser** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only.
