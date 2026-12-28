@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Font Browser v<version>".
 $script:AppName     = 'Font Browser'
-$script:AppVersion  = '1.06'
+$script:AppVersion  = '1.07'
 $script:Description = 'PowerShell/WPF tool for previewing, installing and removing fonts'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Font-Browser'
@@ -721,6 +721,8 @@ Fonts installed for everyone (in Windows' Fonts folder) need an administrator to
 === More
 ## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
+## Opening Help
+Press F1 (or the Help button) to open this Help.
 '@
 
 function Show-Help {
@@ -1053,7 +1055,7 @@ STYLES
       <DockPanel VerticalAlignment="Center">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <Button x:Name="BtnLook" Style="{StaticResource Small}"/>
-          <Button x:Name="BtnHelp" Content="Help" Style="{StaticResource Small}"/>
+          <Button x:Name="BtnHelp" Content="Help" ToolTip="Help (F1)" Style="{StaticResource Small}"/>
           <Button x:Name="BtnAbout" Content="About" Style="{StaticResource Small}" Margin="0"/>
         </StackPanel>
         <TextBlock x:Name="TxtStatus" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{Soft}" Margin="0,0,16,0"/>
@@ -1442,6 +1444,7 @@ try {
         Set-Status 'Look saved. It is used the next time the app starts.'
     })
     $ui.BtnHelp.Add_Click({ Show-Help })
+    $window.Add_PreviewKeyDown({ param($s, $e) if ($e.Key -eq 'F1') { $e.Handled = $true; Show-Help } })
     $ui.BtnAbout.Add_Click({ Show-About -Owner $window })
 
     $sampleTimer = New-Object Windows.Threading.DispatcherTimer
